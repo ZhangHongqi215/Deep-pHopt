@@ -1,1 +1,15 @@
-# Deep-pHopt
+# Deep-pHopt: A Hybrid Representation and Layer-Wise Transfer Learning Framework for Accurate Enzyme Optimal pH Prediction
+
+## Introduction
+Introduction: Enzyme optimal pH (pHopt) is a key factor affecting catalytic activity and stability and is important for enzyme screening, engineering, and industrial biocatalysis. However, experimental determination of pHopt is time-consuming and costly, highlighting the need for effective computational prediction methods.
+Objectives: This study aimed to develop an effective and generalizable deep learning framework for sequence-based enzyme pHopt prediction.\
+Methods: We propose Deep-pHopt, a hybrid-representation and transfer-learning framework for sequence-based prediction of enzyme pHopt. Deep-pHopt employs the pre-trained protein language model ESM-2 to extract contextual sequence representations, including beginning-of-sequence token embeddings and mean-pooled residue representations. Additionally, 1-mer and 2-mer frequency features are extracted from protein sequences. These features are subsequently integrated to construct a hybrid representation and fed into a multilayer perceptron for regression prediction. Furthermore, a layer-wise parameter-freezing strategy is employed during model training.\
+Results: Deep-pHopt achieved an MSE of 0.6239 ± 0.0227 and an R² of 0.5319 ± 0.0170 on the test set. On an independent external test set, the model achieved an MSE of 0.6476 ± 0.0116 and an R² of 0.4907 ± 0.0091. Ablation studies confirmed the complementary contributions of k-mer features and mean-pooled representations. Parameter-freezing experiments demonstrated that the best predictive performance was achieved when the first 30 ESM-2 layers were frozen. Moreover, Deep-pHopt maintained stable predictive performance even when only 50% of the training data was used, achieving an MSE of 0.6824 ± 0.0088 and an R² of 0.4881 ± 0.0066. In addition, Deep-pHopt consistently outperformed representative state-of-the-art methods across multiple evaluation metrics.\
+Conclusion: These results demonstrate that integrating protein language model representations with traditional sequence features, together with an appropriate layer-wise parameter-freezing strategy, can improve enzyme optimal pH prediction. Deep-pHopt provides a generalizable computational tool for sequence-based enzyme pHopt prediction.
+
+### Highlights:
+- **Deep-pHopt integrates ESM-2-derived beginning-of-sequence and mean-pooled representations with k-mer features for enzyme optimal pH prediction.**
+- **Ablation studies show that the full model outperforms ablated variants.**
+- **A layer-wise parameter-freezing strategy identifies freezing the first 30 ESM-2 layers as the optimal configuration.**
+- **Deep-pHopt maintains stable predictive performance even when trained with only 50% of the training data.**
+- **Deep-pHopt outperforms representative state-of-the-art methods and demonstrates good generalization on an independent external test set.**
